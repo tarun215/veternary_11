@@ -1,0 +1,71 @@
+{% include 'layout/header.html' %}
+
+<!-- Hero Section -->
+<section class="hero">
+    <div class="hero-text">
+        <h1>Premium Care for Your Best Friends</h1>
+        <p>Experience the most advanced veterinary clinic management system. We blend top-tier medical care with a warm, welcoming environment for your pets.</p>
+        <div style="display: flex; gap: 1rem;">
+            <a href="/appointments" class="btn btn-primary">Book Appointment</a>
+            <a href="#services" class="btn btn-secondary">Our Services</a>
+        </div>
+    </div>
+    <div class="hero-image">
+        <!-- Assuming we have a generated image -->
+        <img src="public/assets/images/hero.png" alt="Happy pets">
+    </div>
+</section>
+
+<!-- Stats Section -->
+<section style="padding: 4rem 5%;">
+    <div class="dashboard-grid">
+        <div class="glass-card stat-card">
+            <div class="stat-icon"><i data-feather="heart"></i></div>
+            <div>
+                <h3 style="margin-bottom: 0.5rem; font-size: 2rem;">15k+</h3>
+                <p style="color: var(--text-muted);">Pets Treated</p>
+            </div>
+        </div>
+        <div class="glass-card stat-card">
+            <div class="stat-icon" style="background: rgba(129, 212, 250, 0.1); color: var(--sky-blue);"><i data-feather="users"></i></div>
+            <div>
+                <h3 style="margin-bottom: 0.5rem; font-size: 2rem;">24</h3>
+                <p style="color: var(--text-muted);">Expert Doctors</p>
+            </div>
+        </div>
+        <div class="glass-card stat-card">
+            <div class="stat-icon" style="background: rgba(255, 183, 77, 0.1); color: var(--warm-orange);"><i data-feather="smile"></i></div>
+            <div>
+                <h3 style="margin-bottom: 0.5rem; font-size: 2rem;">99%</h3>
+                <p style="color: var(--text-muted);">Happy Clients</p>
+            </div>
+        </div>
+    </div>
+</section>
+
+<!-- Services -->
+<section id="services" style="padding: 4rem 5%; background: var(--glass-bg); backdrop-filter: blur(10px);">
+    <div style="text-align: center; margin-bottom: 3rem;">
+        <h2>Our Services</h2>
+        <p style="color: var(--text-muted); max-width: 600px; margin: 0 auto;">Comprehensive veterinary services tailored to your pet's needs.</p>
+    </div>
+    <div class="dashboard-grid">
+        <div class="glass-card" style="text-align: center; padding: 3rem 2rem;">
+            <i data-feather="activity" style="width: 48px; height: 48px; color: var(--soft-teal); margin-bottom: 1rem;"></i>
+            <h3>General Checkups</h3>
+            <p style="color: var(--text-muted);">Regular health screenings to keep your pet in top shape.</p>
+        </div>
+        <div class="glass-card" style="text-align: center; padding: 3rem 2rem;">
+            <i data-feather="shield" style="width: 48px; height: 48px; color: var(--sky-blue); margin-bottom: 1rem;"></i>
+            <h3>Vaccinations</h3>
+            <p style="color: var(--text-muted);">Essential immunizations for dogs, cats, and exotic pets.</p>
+        </div>
+        <div class="glass-card" style="text-align: center; padding: 3rem 2rem;">
+            <i data-feather="scissors" style="width: 48px; height: 48px; color: var(--warm-orange); margin-bottom: 1rem;"></i>
+            <h3>Surgery</h3>
+            <p style="color: var(--text-muted);">State-of-the-art surgical facilities and expert care.</p>
+        </div>
+    </div>
+</section>
+
+{% include 'layout/footer.html' %}

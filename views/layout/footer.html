@@ -1,0 +1,51 @@
+{% if view != 'home' %}
+    </main>
+</div>
+{% else %}
+    <footer style="background: var(--glass-bg); backdrop-filter: blur(10px); padding: 4rem 5% 2rem; margin-top: 4rem; border-top: 1px solid var(--glass-border);">
+        <div style="display: grid; grid-template-columns: repeat(auto-fit, minmax(200px, 1fr)); gap: 2rem; margin-bottom: 2rem;">
+            <div>
+                <div class="logo" style="display: flex; align-items: center; gap: 0.5rem; margin-bottom: 1rem;">
+                    <i data-feather="heart" style="color: var(--warm-orange);"></i>
+                    <span style="font-weight: 700; font-size: 1.5rem; font-family: 'Outfit', sans-serif;">PetCare<span style="color: var(--soft-teal)">.</span></span>
+                </div>
+                <p style="color: var(--text-muted);">Providing premium care for your furry, feathery, and scaly friends.</p>
+            </div>
+            <div>
+                <h4>Quick Links</h4>
+                <ul style="list-style: none; display: flex; flex-direction: column; gap: 0.5rem; color: var(--text-muted);">
+                    <li><a href="#">About Us</a></li>
+                    <li><a href="#">Services</a></li>
+                    <li><a href="#">Doctors</a></li>
+                    <li><a href="#">Contact</a></li>
+                </ul>
+            </div>
+            <div>
+                <h4>Contact Us</h4>
+                <ul style="list-style: none; display: flex; flex-direction: column; gap: 0.5rem; color: var(--text-muted);">
+                    <li><i data-feather="map-pin" style="width: 16px;"></i> 123 Vet Street, Pet City</li>
+                    <li><i data-feather="phone" style="width: 16px;"></i> +1 (555) 123-4567</li>
+                    <li><i data-feather="mail" style="width: 16px;"></i> hello@petcare.com</li>
+                </ul>
+            </div>
+        </div>
+        <div style="text-align: center; color: var(--text-muted); border-top: 1px solid var(--glass-border); padding-top: 2rem;">
+            <p>&copy; {{ year }} PetCare Clinic. All rights reserved.</p>
+        </div>
+    </footer>
+{% endif %}
+
+<!-- Global Toast Container -->
+<div class="toast-container" id="toastContainer"></div>
+
+<!-- AI Chatbot Button -->
+<div class="chatbot-btn" id="chatbot-btn" title="Ask AI Assistant">
+    <i data-feather="message-circle"></i>
+</div>
+
+<script src="public/js/main.js?v=2"></script>
+<script>
+    feather.replace();
+</script>
+</body>
+</html>

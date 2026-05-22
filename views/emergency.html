@@ -1,0 +1,38 @@
+{% include 'layout/header.html' %}
+
+<div style="background: rgba(239, 83, 80, 0.1); border-left: 4px solid #e53935; padding: 1.5rem; border-radius: var(--border-radius); margin-bottom: 2rem; display: flex; justify-content: space-between; align-items: center;">
+    <div>
+        <h2 style="color: #e53935; display: flex; align-items: center; gap: 0.5rem;"><i data-feather="alert-triangle"></i> Emergency Care Protocol Active</h2>
+        <p style="color: var(--text-color);">Current active emergency cases requiring immediate attention.</p>
+    </div>
+    <button class="btn" style="background: #e53935; color: white; border: none; box-shadow: 0 4px 15px rgba(229, 57, 53, 0.4);">Declare New Emergency</button>
+</div>
+
+<div class="patient-grid">
+    <div class="glass-card" style="border: 1px solid rgba(239, 83, 80, 0.3);">
+        <div style="display: flex; justify-content: space-between; align-items: center; margin-bottom: 1rem;">
+            <h3 style="color: #e53935;">Case #E-142</h3>
+            <span class="badge badge-danger" style="animation: pulse 2s infinite;">Critical</span>
+        </div>
+        <div style="margin-bottom: 1rem;">
+            <p><strong>Patient:</strong> Max (Husky)</p>
+            <p><strong>Status:</strong> Trauma - Hit by car</p>
+            <p><strong>Attending:</strong> Dr. Michael Chen</p>
+            <p><strong>ETA:</strong> In Surgery</p>
+        </div>
+        <div style="display: flex; gap: 0.5rem;">
+            <button class="btn" style="flex: 1; padding: 0.5rem; background: rgba(239, 83, 80, 0.1); color: #e53935; justify-content: center;">View Vitals</button>
+            <button class="btn" style="flex: 1; padding: 0.5rem; border: 1px solid rgba(255,255,255,0.2); justify-content: center;">Update Status</button>
+        </div>
+    </div>
+</div>
+
+<style>
+    @keyframes pulse {
+        0% { opacity: 1; transform: scale(1); }
+        50% { opacity: 0.6; transform: scale(1.05); }
+        100% { opacity: 1; transform: scale(1); }
+    }
+</style>
+
+{% include 'layout/footer.html' %}

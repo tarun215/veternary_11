@@ -1,0 +1,57 @@
+{% include 'layout/header.html' %}
+
+<div class="dashboard-grid">
+    <div class="glass-card stat-card">
+        <div class="stat-icon" style="background: rgba(174, 213, 129, 0.1); color: var(--pastel-green);"><i data-feather="trending-up"></i></div>
+        <div>
+            <h3 style="margin-bottom: 0.2rem;">{{ monthly_revenue }}</h3>
+            <p style="color: var(--text-muted);">Total Revenue (This Month)</p>
+        </div>
+    </div>
+    <div class="glass-card stat-card">
+        <div class="stat-icon" style="background: rgba(255, 183, 77, 0.1); color: var(--warm-orange);"><i data-feather="clock"></i></div>
+        <div>
+            <h3 style="margin-bottom: 0.2rem;">--</h3>
+            <p style="color: var(--text-muted);">Pending Payments</p>
+        </div>
+    </div>
+</div>
+
+<div class="glass-card" style="margin-top: 2rem;">
+    <div style="display: flex; justify-content: space-between; align-items: center; margin-bottom: 1.5rem;">
+        <h3>Payment History</h3>
+        <button class="btn btn-primary" style="padding: 0.5rem 1rem;"><i data-feather="download"></i> Export</button>
+    </div>
+    <table style="width: 100%; border-collapse: collapse;">
+        <thead>
+            <tr style="border-bottom: 1px solid var(--glass-border); text-align: left;">
+                <th style="padding: 1rem 0;">Bill ID</th>
+                <th>Pet</th>
+                <th>Date</th>
+                <th>Discount</th>
+                <th>Tax</th>
+                <th>Total Amount</th>
+                <th>Action</th>
+            </tr>
+        </thead>
+        <tbody>
+            {% if all_invoices %}
+                {% for invoice in all_invoices %}
+                <tr style="border-bottom: 1px solid rgba(255,255,255,0.1);">
+                    <td style="padding: 1rem 0; font-family: monospace;">#BILL-{{ invoice.bill_id }}</td>
+                    <td>{{ invoice.appointment.pet.name }}</td>
+                    <td>{{ invoice.date.strftime('%Y-%m-%d') }}</td>
+                    <td>${{ "%.2f"|format(invoice.discount) }}</td>
+                    <td>${{ "%.2f"|format(invoice.gst_tax) }}</td>
+                    <td style="font-weight: bold; color: var(--soft-teal);">${{ "%.2f"|format(invoice.total_amt) }}</td>
+                    <td><button class="btn" style="padding: 0.3rem; background: none; border: 1px solid var(--glass-border);"><i data-feather="file-text" style="width: 16px;"></i></button></td>
+                </tr>
+                {% endfor %}
+            {% else %}
+                <tr><td colspan="7" style="padding: 1rem 0; text-align: center; color: var(--text-muted);">No invoices found.</td></tr>
+            {% endif %}
+        </tbody>
+    </table>
+</div>
+
+{% include 'layout/footer.html' %}

@@ -1,0 +1,51 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>PetCare - {{ page_title }}</title>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&family=Outfit:wght@400;600;700&display=swap" rel="stylesheet">
+    <!-- Feather Icons for lightweight SVGs -->
+    <script src="https://unpkg.com/feather-icons"></script>
+    <link rel="stylesheet" href="public/css/style.css?v=2">
+    <style>
+        @keyframes animate {
+            0% { transform: translate(-50%, -50%) scale(0); opacity: 1; }
+            100% { transform: translate(-50%, -50%) scale(3); opacity: 0; }
+        }
+    </style>
+</head>
+<body>
+
+{% if view != 'home' %}
+<div class="app-container">
+    {% include 'layout/sidebar.html' %}
+    <main class="main-content">
+        <nav class="navbar glass-card" style="margin-bottom: 2rem; padding: 1rem 2rem;">
+            <h2>{{ page_title }}</h2>
+            <div style="display: flex; gap: 1rem; align-items: center;">
+                <button id="theme-toggle" class="btn" style="background: none; border: 1px solid var(--glass-border);"><i data-feather="moon"></i></button>
+                <div class="user-profile" style="display: flex; align-items: center; gap: 0.5rem;">
+                    <img src="public/assets/images/cat.png" alt="Profile" style="width: 40px; height: 40px; border-radius: 50%; object-fit: cover;">
+                    <span>Admin</span>
+                </div>
+            </div>
+        </nav>
+{% else %}
+    <nav class="navbar">
+        <div class="logo" style="display: flex; align-items: center; gap: 0.5rem;">
+            <i data-feather="heart" style="color: var(--warm-orange);"></i>
+            <span style="font-weight: 700; font-size: 1.5rem; font-family: 'Outfit', sans-serif;">PetCare<span style="color: var(--soft-teal)">.</span></span>
+        </div>
+        <ul class="nav-links">
+            <li><a href="/">Home</a></li>
+            <li><a href="#services">Services</a></li>
+            <li><a href="#testimonials">Testimonials</a></li>
+            <li><a href="/dashboard">Dashboard</a></li>
+        </ul>
+        <div style="display: flex; gap: 1rem;">
+            <button id="theme-toggle" class="btn" style="background: none; border: 1px solid var(--glass-border); padding: 0.5rem;"><i data-feather="moon"></i></button>
+            <a href="/appointments" class="btn btn-primary">Book Appointment</a>
+        </div>
+    </nav>
+{% endif %}
